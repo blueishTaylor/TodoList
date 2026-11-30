@@ -1,5 +1,5 @@
 export class Project {
-    constructor(name, id = crypto.randomUUID(), todos = [] ) {
+    constructor({id = crypto.randomUUID(), name,todos = [] }) {
         this.id =id;
         this.name= name;
         this.todos = todos;
@@ -9,7 +9,7 @@ export class Project {
     }
 
     removeTodo(todoId){
-        this.todos =  this.todos.filter((todo) => todo.id !== todo.Id);
+        this.todos =  this.todos.filter((todo) => todo.id !== todoId);
     }
 
     findTodo(todoId){
