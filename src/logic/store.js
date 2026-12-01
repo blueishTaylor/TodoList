@@ -1,5 +1,5 @@
-import { Todo } from "../models/todo";
-import { Project } from "../models/project";
+import { Todo } from "../models/todo.js";
+import { Project } from "../models/project.js";
 
 const projects = [];
 
@@ -9,8 +9,8 @@ function findProject(id){
 
 export function initStore(){
     if(projects.length === 0){
-        const defaultProjects = new Project ({name:"Default"});
-        projects.push(defaultProjects);
+        const defaultProject = new Project ({name:"Default"});
+        projects.push(defaultProject);
     }
 }
 export function getProjects(){
@@ -22,6 +22,10 @@ export function getProject(id){
 }
 
 export function addProject(name){
+    if(typeof name !== "string"){
+        return null;
+    }
+    
     const nombreLimpio = name.trim();
 
     if(nombreLimpio === ""){
@@ -83,7 +87,7 @@ export function toggleTodo(projectId, todoId){
         return null;
     }
 
-    const todo = todo.findTodo(todoId);
+    const todo = project.findTodo(todoId);
 
     if(!todo){
     return null;
@@ -100,7 +104,7 @@ export function updateTodo(projectId, todoId, changes){
         return null;
     }
 
-    const todo = todo.findTodo(todoId);
+    const todo = project.findTodo(todoId);
     if(!todo){
         return null;
     }
