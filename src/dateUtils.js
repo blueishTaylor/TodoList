@@ -1,5 +1,5 @@
 import {format, isValid, parseISO} from "date-fns";
-import { es } from "date-fns";
+import { es } from "date-fns/locale/es";
 
 export function formatDueDate(dateValue){
     if(!dateValue){

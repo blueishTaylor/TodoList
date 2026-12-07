@@ -1,0 +1,39 @@
+#layout {
+    display: flex;
+
+}
+
+#projects-nav{
+width: 200px;
+display: flex;
+flex-direction: column;
+}
+
+#todos-container{
+    flex:1
+}
+
+.todo{
+    border-left:6px solid blue;
+}
+
+.todo.priority-low{
+    border-left-color: green;
+}
+
+.todo.priority-medium{
+    border-left-color: yellow;
+}
+
+.todo.priority-high{
+    border-left-color: red;
+}
+
+.todo.completed{
+    text-decoration: line-through;
+    opacity: 0.8;
+}
+
+#projects-nav button.selected{
+    background:lightyellow
+}
