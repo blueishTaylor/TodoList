@@ -7,7 +7,7 @@ let selectedProjectId = null;
 function selectProject(id){
     selectedProjectId = id;
     renderApp();
-};
+}
 
 export function renderApp(){
     const projects = getProjects();

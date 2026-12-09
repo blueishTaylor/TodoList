@@ -3,15 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo List</title>
+    <title>Lista de tareas</title>
 </head>
 <body>
     <header>
-        <h1>Todo List</h1>
+        <h1>Lista de tareas</h1>
+        <button type="button" id="dialogo-abrir-proyecto">+ Nuevo Proyecto</button>
+        <button type="button" id="dialogo-abrir-tarea">+ Nueva tarea</button>
     </header>
+
     <div id="layout">
         <nav id="projects-nav"></nav>
-        <main id="todos-container"></main>
+        <main id="contenedor-tareas"></main>
     </div>
+
+    <dialog id="dialogo-proyectos">
+        <form id="formulario-proyecto">
+            <h2>Nuevo proyecto</h2>
+            <label>
+                Nombre
+                <input type="text" name="name"required maxlength="40">
+            </label>
+            <button type="submit">Crear</button>
+            <button type="button" id="proyecto-cancelar">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="dialogo-tareas">
+        <form id="formulario-tareas">
+            <h2>Nueva tarea</h2>
+
+            <label>
+                Titulo
+                <input type="text" name="title" required maxlength="60">
+            </label>
+
+            <label for="descripcion">
+                Descripcion
+                <textarea name="descripcion" maxlength="200"></textarea>
+            </label>
+
+            <label>
+                Fecha limite:
+                <input type="date" name="fechaLimite">
+                
+            <fieldset>
+                <legend>Prioridad</legend>
+                <label><input type="radio" name="prioridad" value="baja" checked>Baja</label>
+                <label><input type="radio" name="prioridad" value="media">Media</label>
+                <label><input type="radio" name="prioridad" value="alta">Alta</label>
+            </fieldset>
+
+            <label>
+                Proyecto
+                <select name="project" id="tareas-proyecto"></select>
+            </label>
+
+            <button type="submit">Crear</button>
+            <button type="button" id="tareas-cancelar">Cancelar</button>
+            
+        </form>
+    </dialog>
 </body>
 </html>
