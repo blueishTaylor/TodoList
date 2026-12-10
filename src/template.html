@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
 <body>
     <header>
         <h1>Lista de tareas</h1>
-        <button type="button" id="dialogo-abrir-proyecto">+ Nuevo Proyecto</button>
+        <button type="button" id="dialogo-abrir-proyecto">+ Nuevo proyecto</button>
         <button type="button" id="dialogo-abrir-tarea">+ Nueva tarea</button>
     </header>
 
@@ -22,7 +22,7 @@
             <h2>Nuevo proyecto</h2>
             <label>
                 Nombre
-                <input type="text" name="name"required maxlength="40">
+                <input type="text" name="nombre" required maxlength="40">
             </label>
             <button type="submit">Crear</button>
             <button type="button" id="proyecto-cancelar">Cancelar</button>
@@ -34,34 +34,34 @@
             <h2>Nueva tarea</h2>
 
             <label>
-                Titulo
-                <input type="text" name="title" required maxlength="60">
+                Título
+                <input type="text" name="titulo" required maxlength="60">
             </label>
 
-            <label for="descripcion">
-                Descripcion
+            <label>
+                Descripción
                 <textarea name="descripcion" maxlength="200"></textarea>
             </label>
 
             <label>
-                Fecha limite:
+                Fecha límite
                 <input type="date" name="fechaLimite">
-                
+            </label>
+
             <fieldset>
                 <legend>Prioridad</legend>
-                <label><input type="radio" name="prioridad" value="baja" checked>Baja</label>
-                <label><input type="radio" name="prioridad" value="media">Media</label>
-                <label><input type="radio" name="prioridad" value="alta">Alta</label>
+                <label><input type="radio" name="prioridad" value="low" checked> Baja</label>
+                <label><input type="radio" name="prioridad" value="medium"> Media</label>
+                <label><input type="radio" name="prioridad" value="high"> Alta</label>
             </fieldset>
 
             <label>
                 Proyecto
-                <select name="project" id="tareas-proyecto"></select>
+                <select name="proyecto" id="tareas-proyecto"></select>
             </label>
 
             <button type="submit">Crear</button>
             <button type="button" id="tareas-cancelar">Cancelar</button>
-            
         </form>
     </dialog>
 </body>
