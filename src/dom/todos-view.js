@@ -15,13 +15,13 @@
         return;
         }
         
-        project.todos.forEach((todo)=> {
+        project.todos.forEach((tarea)=> {
             const item = document.createElement("div");
-            item.classList.add("tarea", `prioridad-${tarea.prioridad}` );
-            item.classList.toggle("completada", tarea.completada);
+            item.classList.add("tarea", `prioridad-${tarea.priority}` );
+            item.classList.toggle("completada", tarea.completed);
 
             const name = document.createElement("p");
-            name.textContent = tarea.titulo;
+            name.textContent = tarea.title;
 
             const date = document.createElement("p");
             date.textContent = formatDueDate(tarea.dueDate);

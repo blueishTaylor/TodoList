@@ -4,7 +4,7 @@ import { renderTodos } from "./todos-view.js";
 
 let selectedProjectId = null;
 
-function selectProject(id){
+export function selectProject(id){
     selectedProjectId = id;
     renderApp();
 }

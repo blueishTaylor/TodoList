@@ -9,27 +9,27 @@ display: flex;
 flex-direction: column;
 }
 
-#todos-container{
+#contenedor-tareas{
     flex:1
 }
 
-.todo{
+.tarea{
     border-left:6px solid blue;
 }
 
-.todo.priority-low{
+.tarea.prioridad-low{
     border-left-color: green;
 }
 
-.todo.priority-medium{
+.tarea.prioridad-medium{
     border-left-color: yellow;
 }
 
-.todo.priority-high{
+.tarea.prioridad-high{
     border-left-color: red;
 }
 
-.todo.completed{
+.tarea.completada{
     text-decoration: line-through;
     opacity: 0.8;
 }
@@ -37,3 +37,34 @@ flex-direction: column;
 #projects-nav button.selected{
     background:lightyellow
 }
+
+#dialogo-proyectos, 
+#dialogo-tareas{
+    border-radius: 8px;
+    padding: 16px;
+}
+
+#dialogo-proyectos::backdrop,
+#dialogo-tareas::backdrop{
+background-color: rgba(0, 0, 0, 0.5);
+}
+
+#formulario-proyecto,
+#formulario-tarea{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+input[type=text],
+input[type=date],
+select,
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#dialogo-abrir-proyecto, 
+#dialogo-abrir-tarea{
+    background-color: azure;
+}
+
