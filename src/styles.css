@@ -13,10 +13,28 @@ flex-direction: column;
     flex:1
 }
 
-.tarea{
+.tarea {
     border-left:6px solid blue;
+    display: flex;
+    align-items: center;
+    gap: 5px;
 }
 
+.tarea p {
+    margin: 0;
+}
+.tarea-completada .tarea-titulo{
+    text-decoration: line-through;
+}
+
+.tarea-titulo {
+    background: none;
+    border: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    flex: 1;
+}
 .tarea.prioridad-low{
     border-left-color: green;
 }
@@ -39,18 +57,21 @@ flex-direction: column;
 }
 
 #dialogo-proyectos, 
-#dialogo-tareas{
+#dialogo-tareas, 
+#dialogo-detalle {
     border-radius: 8px;
     padding: 16px;
 }
 
 #dialogo-proyectos::backdrop,
-#dialogo-tareas::backdrop{
+#dialogo-tareas::backdrop, 
+#dialogo-detalle::backdrop {
 background-color: rgba(0, 0, 0, 0.5);
 }
 
 #formulario-proyecto,
-#formulario-tareas{
+#formulario-tareas, 
+#formulario-detalle {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -68,3 +89,6 @@ textarea {
     background-color: azure;
 }
 
+#detalle-borrar{
+    color: red;
+}

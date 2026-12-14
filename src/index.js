@@ -2,6 +2,7 @@ import "./styles.css"
 import {  initStore, addProject, addTodo, toggleTodo, getProjects } from "./logic/store.js";
 import { renderApp, selectProject } from "./dom/app.js";
 import { configurarFormularios } from "./dom/forms.js";
+import { configurarDetalle } from "./dom/detalle.js";
 
 
 initStore();
@@ -33,4 +34,5 @@ addTodo(casa.id, {
 
 toggleTodo(defaultProject.id, tareaDefault2.id);
 configurarFormularios(selectProject);
+configurarDetalle(renderApp)
 renderApp();

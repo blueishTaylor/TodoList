@@ -1,4 +1,5 @@
-import { getProjects, getProject } from "../logic/store.js";
+import { getProjects, getProject, toggleTodo } from "../logic/store.js";
+import { abrirDetalle } from "./detalle.js";
 import { renderProjects } from "./projects-view.js";
 import { renderTodos } from "./todos-view.js";
 
@@ -7,6 +8,15 @@ let selectedProjectId = null;
 export function selectProject(id){
     selectedProjectId = id;
     renderApp();
+}
+
+export function alternarTarea(idTarea){
+    toggleTodo(selectedProjectId, idTarea);
+    renderApp();
+}
+
+export function abrirTarea(idTarea){
+    abrirDetalle(selectedProjectId, idTarea);
 }
 
 export function renderApp(){
@@ -21,6 +31,9 @@ export function renderApp(){
     selectedProjectId = selected.id;
 
     renderProjects(projects, selectedProjectId, selectProject);
-    renderTodos(selected);
+    renderTodos(selected, { 
+        alAbrir:abrirTarea,
+        alAlternar: alternarTarea
+    });
     
 }

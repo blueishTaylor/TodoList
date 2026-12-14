@@ -48,7 +48,7 @@ export function removeProject(id) {
     }  
 
     projects.splice(indice, 1);
-    return true
+    return true;
 }
 
 export function addTodo( projectId, data){
@@ -58,7 +58,7 @@ export function addTodo( projectId, data){
     }
 
     if( !data.title || data.title.trim()===""){
-        return null
+        return null;
     }
 
     const todo = new Todo(data);
@@ -106,6 +106,10 @@ export function updateTodo(projectId, todoId, changes){
 
     const todo = project.findTodo(todoId);
     if(!todo){
+        return null;
+    }
+
+    if(changes.title !== undefined && changes.title.trim()==""){
         return null;
     }
 

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de tareas</title>
 </head>
+
 <body>
     <header>
         <h1>Lista de tareas</h1>
@@ -64,5 +66,47 @@
             <button type="button" id="tareas-cancelar">Cancelar</button>
         </form>
     </dialog>
+    <dialog id="dialogo-detalle">
+        <form id="formulario-detalle">
+            <h2>Detalle de la tarea</h2>
+
+            <label>
+                Titulo
+                <input type="text" name="titulo" required maxlength="60">
+            </label>
+
+            <label>
+                Descripcion
+                <textarea name="descripcion" maxlength="200"></textarea>
+            </label>
+
+            <label>
+                Fecha limite
+                <input type="date" name="fechaLimite">
+            </label>
+
+            <fieldset>
+                <legend>Prioridad</legend>
+                <label><input type="radio" name="prioridad" value="low"> Baja</label>
+                <label><input type="radio" name="prioridad" value="medium"> Media</label>
+                <label><input type="radio" name="prioridad" value="high"> Alta</label>
+            </fieldset>
+
+            <label>
+                Notas
+                <textarea name="notas" maxlength="300"></textarea>
+            </label>
+
+            <label>
+                <input type="checkbox" name="completada"> Completada
+            </label>
+
+            <button type="submit">Guardar</button>
+            <button type="button" id="detalle-borrar">Borrar</button>
+            <button type="button" id="detalle-cerrar">Cerrar</button>
+        </form>
+
+    </dialog>
 </body>
+
 </html>
