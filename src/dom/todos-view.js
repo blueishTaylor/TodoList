@@ -4,41 +4,41 @@ export function renderTodos(project, acciones) {
   const container = document.getElementById("contenedor-tareas");
   container.textContent = "";
 
-  const title = document.createElement("h2");
-  title.textContent = project.name;
-  container.append(title);
+  const encabezado = document.createElement("h2");
+  encabezado.textContent = project.nombre;
+  container.append(encabezado);
 
-  if (project.todos.length === 0) {
+  if (project.tareas.length === 0) {
     const empty = document.createElement("p");
     empty.textContent = "Sin tareas aun";
     container.append(empty);
     return;
   }
 
-  project.todos.forEach((tarea) => {
+  project.tareas.forEach((tarea) => {
     const item = document.createElement("div");
-    item.classList.add("tarea", `prioridad-${tarea.priority}`);
-    item.classList.toggle("completada", tarea.completed);
+    item.classList.add("tarea", `prioridad-${tarea.prioridad}`);
+    item.classList.toggle("completada", tarea.completada);
 
     const casilla = document.createElement("input");
     casilla.type = "checkbox";
-    casilla.checked = tarea.completed;
+    casilla.checked = tarea.completada;
     casilla.setAttribute("aria-label", "Marcar como completada");
     casilla.addEventListener("change", ()=> acciones.alAlternar(tarea.id));
 
     const botonTitulo = document.createElement("button");
     botonTitulo.type = "button";
     botonTitulo.classList.add("tarea-titulo");
-    botonTitulo.textContent= tarea.title;
+    botonTitulo.textContent= tarea.titulo;
     botonTitulo.addEventListener("click", ()=> acciones.alAbrir(tarea.id));
 
     const fecha = document.createElement("p");
     fecha.classList.add("tarea-fecha")
-    fecha.textContent = formatDueDate(tarea.dueDate);
+    fecha.textContent = formatDueDate(tarea.fechaLimite);
    
-    const estado = estadoFecha(tarea.dueDate);
-    item.classList.toggle("vencida",estado === "vencida" && !tarea.completed);
-    item.classList.toggle("vence-hoy", estado === "hoy" && !tarea.completed);
+    const estado = estadoFecha(tarea.fechaLimite);
+    item.classList.toggle("vencida",estado === "vencida" && !tarea.completada);
+    item.classList.toggle("vence-hoy", estado === "hoy" && !tarea.completada);
 
     item.append(casilla, botonTitulo, fecha);
     container.append(item);

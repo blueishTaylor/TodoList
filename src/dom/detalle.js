@@ -12,12 +12,12 @@ export function abrirDetalle(idProyecto, idTarea){
     idTareaAbierta = idTarea;
 
     const formulario = document.getElementById("formulario-detalle");
-    formulario.elements.titulo.value = tarea.title;
-    formulario.elements.descripcion.value = tarea.description;
-    formulario.elements.fechaLimite.value = tarea.dueDate ?? "";
-    formulario.elements.prioridad.value = tarea.priority;
-    formulario.elements.notas.value = tarea.notes;
-    formulario.elements.completada.checked = tarea.completed;
+    formulario.elements.titulo.value = tarea.titulo;
+    formulario.elements.descripcion.value = tarea.descripcion;
+    formulario.elements.fechaLimite.value = tarea.fechaLimite ?? "";
+    formulario.elements.prioridad.value = tarea.prioridad;
+    formulario.elements.notas.value = tarea.notas;
+    formulario.elements.completada.checked = tarea.completada;
 
     document.getElementById("dialogo-detalle").showModal();
 }
@@ -34,12 +34,12 @@ export function configurarDetalle(alTerminar){
         evento.preventDefault();
         const datos = new FormData(formulario);
         const resultados =  updateTodo(idProyectoAbierto, idTareaAbierta, {
-            title:datos.get("titulo"),
-            description: datos.get("descripcion"),
-            dueDate: datos.get("fechaLimite") || null,
-            priority: datos.get("prioridad"),
-            notes: datos.get("notas"),
-            completed: datos.get("completada") !== null,
+            titulo:datos.get("titulo"),
+            descripcion: datos.get("descripcion"),
+            fechaLimite: datos.get("fechaLimite") || null,
+            prioridad: datos.get("prioridad"),
+            notas: datos.get("notas"),
+            completada: datos.get("completada") !== null,
         })
         if(resultados === null) return;
         dialogo.close();

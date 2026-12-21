@@ -9,7 +9,7 @@ function findProject(id){
 
 export function initStore(){
     if(projects.length === 0){
-        const defaultProject = new Project ({name:"Default"});
+        const defaultProject = new Project ({nombre:"General"});
         projects.push(defaultProject);
     }
 }
@@ -21,18 +21,18 @@ export function getProject(id){
     return findProject(id);
 }
 
-export function addProject(name){
-    if(typeof name !== "string"){
+export function addProject(nombre){
+    if(typeof nombre !== "string"){
         return null;
     }
     
-    const nombreLimpio = name.trim();
+    const nombreLimpio = nombre.trim();
 
     if(nombreLimpio === ""){
         return null;
     }      
     
-    const newProject = new Project ({name : nombreLimpio});
+    const newProject = new Project ({nombre : nombreLimpio});
     projects.push(newProject);
     return newProject;
 }
@@ -57,7 +57,7 @@ export function addTodo( projectId, data){
         return null;
     }
 
-    if( !data.title || data.title.trim()===""){
+    if( !data.titulo || data.titulo.trim()===""){
         return null;
     }
 
@@ -109,7 +109,7 @@ export function updateTodo(projectId, todoId, changes){
         return null;
     }
 
-    if(changes.title !== undefined && changes.title.trim()==""){
+    if(changes.titulo !== undefined && changes.titulo.trim()===""){
         return null;
     }
 

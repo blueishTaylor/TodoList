@@ -35,15 +35,15 @@ flex-direction: column;
     cursor: pointer;
     flex: 1;
 }
-.tarea.prioridad-low{
+.tarea.prioridad-baja{
     border-left-color: green;
 }
 
-.tarea.prioridad-medium{
+.tarea.prioridad-media{
     border-left-color: yellow;
 }
 
-.tarea.prioridad-high{
+.tarea.prioridad-alta{
     border-left-color: red;
 }
 

@@ -32,7 +32,7 @@ export function configurarFormularios(alTerminar){
         getProjects().forEach((proyecto)=> {
             const option = document.createElement("option");
             option.value = proyecto.id;
-            option.textContent = proyecto.name;
+            option.textContent = proyecto.nombre;
             selectorProyecto.append(option);
         });
         dialogoTarea.showModal();
@@ -47,10 +47,10 @@ export function configurarFormularios(alTerminar){
         const datos = new FormData(formularioTarea);
         const idProyecto = datos.get("proyecto");
         const tarea = addTodo(idProyecto, {
-            title: datos.get("titulo"),
-            description:datos.get("descripcion"),
-            dueDate: datos.get("fechaLimite") || null,
-            priority:datos.get("prioridad"),
+            titulo: datos.get("titulo"),
+            descripcion:datos.get("descripcion"),
+            fechaLimite: datos.get("fechaLimite") || null,
+            prioridad:datos.get("prioridad"),
         })
         if(!tarea) return;
         dialogoTarea.close();

@@ -1,18 +1,18 @@
 export class Project {
-    constructor({id = crypto.randomUUID(), name,todos = [] }) {
+    constructor({id = crypto.randomUUID(), nombre,tareas = [] }) {
         this.id =id;
-        this.name= name;
-        this.todos = todos;
+        this.nombre= nombre;
+        this.tareas = tareas;
     }
     addTodo (todo){
-        this.todos.push(todo);
+        this.tareas.push(todo);
     }
 
     removeTodo(todoId){
-        this.todos =  this.todos.filter((todo) => todo.id !== todoId);
+        this.tareas =  this.tareas.filter((todo) => todo.id !== todoId);
     }
 
     findTodo(todoId){
-      return this.todos.find((todo) => todo.id === todoId);
+      return this.tareas.find((todo) => todo.id === todoId);
     }
 }

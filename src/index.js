@@ -10,26 +10,26 @@ const casa = addProject("Casa");
 const defaultProject = getProjects()[0];
 
 addTodo(defaultProject.id , {
-    title: "Revisar proyectos",
-    priority: "low",
-    dueDate:"2026-12-31",
+    titulo: "Revisar proyectos",
+    prioridad: "baja",
+    fechaLimite:"2026-12-31",
 } );
 
 const tareaDefault2 = addTodo(defaultProject.id, {
-    title: "Preparar apuntes",
-    priority: "medium",
+    titulo: "Preparar apuntes",
+    prioridad: "media",
 });
 
 addTodo(casa.id, {
-    title:"Ordenar escritorio",
-    priority: "high",
-    dueDate: "2026-12-31",
+    titulo:"Ordenar escritorio",
+    prioridad: "alta",
+    fechaLimite: "2026-12-31",
 });
 
 addTodo(casa.id, {
-    title: "Regar plantas", 
-    priority: "low",
-    dueDate:"2026-12-20",
+    titulo: "Regar plantas", 
+    prioridad: "baja",
+    fechaLimite:"2026-12-20",
 });
 
 toggleTodo(defaultProject.id, tareaDefault2.id);

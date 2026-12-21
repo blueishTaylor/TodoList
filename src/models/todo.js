@@ -1,32 +1,32 @@
 export class Todo {
     constructor({
         id = crypto.randomUUID(),
-        title, 
-        description = "", 
-        dueDate = null, 
-        priority = "low", 
-        completed = false,
-        notes = "", 
+        titulo, 
+        descripcion = "", 
+        fechaLimite = null, 
+        prioridad = "baja", 
+        completada = false,
+        notas = "", 
     }) {
         this.id = id;
-        this.title = title;
-        this.description = description;
-        this.dueDate = dueDate;
-        this.priority = priority;
-        this.completed = completed;
-        this.notes = notes;
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.fechaLimite = fechaLimite;
+        this.prioridad = prioridad;
+        this.completada = completada;
+        this.notas = notas;
     }
 
     toggleComplete(){
-        this.completed = !this.completed;
+        this.completada = !this.completada;
     }
 
-    updateDetails({title, description, dueDate, priority, completed, notes}){
-        if(title !== undefined) this.title = title;
-        if(description !== undefined) this.description = description;
-        if(dueDate !== undefined) this.dueDate = dueDate;
-        if(priority !== undefined) this.priority = priority;
-        if(completed !== undefined) this.completed = completed;
-        if(notes !== undefined) this.notes = notes;
+    updateDetails({titulo, descripcion, fechaLimite, prioridad, completada, notas}){
+        if(titulo !== undefined) this.titulo = titulo;
+        if(descripcion !== undefined) this.descripcion = descripcion;
+        if(fechaLimite !== undefined) this.fechaLimite = fechaLimite;
+        if(prioridad !== undefined) this.prioridad = prioridad;
+        if(completada !== undefined) this.completada = completada;
+        if(notas !== undefined) this.notas = notas;
     }
 }
