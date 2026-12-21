@@ -1,4 +1,4 @@
-import { formatDueDate } from "../dateUtils.js";
+import { formatDueDate, estadoFecha } from "../dateUtils.js";
 
 export function renderTodos(project, acciones) {
   const container = document.getElementById("contenedor-tareas");
@@ -33,8 +33,12 @@ export function renderTodos(project, acciones) {
     botonTitulo.addEventListener("click", ()=> acciones.alAbrir(tarea.id));
 
     const fecha = document.createElement("p");
+    fecha.classList.add("tarea-fecha")
     fecha.textContent = formatDueDate(tarea.dueDate);
-    
+   
+    const estado = estadoFecha(tarea.dueDate);
+    item.classList.toggle("vencida",estado === "vencida" && !tarea.completed);
+    item.classList.toggle("vence-hoy", estado === "hoy" && !tarea.completed);
 
     item.append(casilla, botonTitulo, fecha);
     container.append(item);

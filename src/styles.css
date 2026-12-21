@@ -10,7 +10,7 @@ flex-direction: column;
 }
 
 #contenedor-tareas{
-    flex:1
+    flex:1;
 }
 
 .tarea {
@@ -23,7 +23,7 @@ flex-direction: column;
 .tarea p {
     margin: 0;
 }
-.tarea-completada .tarea-titulo{
+.tarea.completada .tarea-titulo{
     text-decoration: line-through;
 }
 
@@ -53,7 +53,7 @@ flex-direction: column;
 }
 
 #projects-nav button.selected{
-    background:lightyellow
+    background:lightyellow;
 }
 
 #dialogo-proyectos, 
@@ -76,7 +76,7 @@ background-color: rgba(0, 0, 0, 0.5);
     flex-direction: column;
     gap: 10px;
 }
-input[type=text],
+input[type="text"],
 input[type=date],
 select,
 textarea {
@@ -91,4 +91,20 @@ textarea {
 
 #detalle-borrar{
     color: red;
+}
+
+.tarea.vencida .tarea-fecha {
+    color: red;
+    font-weight: bold;
+}
+
+.tarea.vence-hoy .tarea-fecha {
+    color: orange;
+    font-weight: bold;
+}
+
+.tarea .tarea-fecha {
+    margin: 0;
+    padding: 0;
+    font-size: smaller;
 }
