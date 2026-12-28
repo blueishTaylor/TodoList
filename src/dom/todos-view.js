@@ -10,7 +10,7 @@ export function renderTodos(project, acciones) {
 
   if (project.tareas.length === 0) {
     const empty = document.createElement("p");
-    empty.textContent = "Sin tareas aun";
+    empty.textContent = "Sin tareas aún";
     container.append(empty);
     return;
   }

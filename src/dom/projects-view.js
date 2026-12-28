@@ -3,7 +3,7 @@ export function renderProjects (projects, selectedId, onSelect){
     nav.textContent = "";
 
     const titulo = document.createElement("h2");
-    titulo.textContent= "Projects";
+    titulo.textContent= "Proyectos";
     nav.append(titulo);
 
     projects.forEach((project)=> {

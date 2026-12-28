@@ -1,5 +1,6 @@
 import { Todo } from "../models/todo.js";
 import { Project } from "../models/project.js";
+import { guardarProyectos, cargarProyectos } from "../storage.js";
 
 const projects = [];
 
@@ -7,12 +8,21 @@ function findProject(id){
     return projects.find((project) => project.id === id);
 }
 
+function guardar(){
+    guardarProyectos(projects);
+}
+
 export function initStore(){
     if(projects.length === 0){
-        const defaultProject = new Project ({nombre:"General"});
+        projects.push(...cargarProyectos());
+    } 
+    if(projects.length === 0){
+        const defaultProject = new Project({nombre: "General"});
         projects.push(defaultProject);
+        guardar();
     }
 }
+
 export function getProjects(){
     return [... projects];
 }
@@ -34,6 +44,7 @@ export function addProject(nombre){
     
     const newProject = new Project ({nombre : nombreLimpio});
     projects.push(newProject);
+    guardar();
     return newProject;
 }
 
@@ -48,6 +59,7 @@ export function removeProject(id) {
     }  
 
     projects.splice(indice, 1);
+    guardar();
     return true;
 }
 
@@ -63,6 +75,7 @@ export function addTodo( projectId, data){
 
     const todo = new Todo(data);
     project.addTodo(todo);
+    guardar();
     return todo;
 }
 
@@ -77,6 +90,7 @@ export function removeTodo(projectId, todoId){
     }
 
     project.removeTodo(todoId);
+    guardar();
     return true;
 }
 
@@ -94,6 +108,7 @@ export function toggleTodo(projectId, todoId){
     }
 
     todo.toggleComplete();
+    guardar();
     return todo;
 
 }
@@ -114,5 +129,6 @@ export function updateTodo(projectId, todoId, changes){
     }
 
     todo.updateDetails(changes);
+    guardar();
     return todo;
 }
