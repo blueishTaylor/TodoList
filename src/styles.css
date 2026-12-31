@@ -184,8 +184,8 @@ dialog button {
     font-weight: 600;
 }
 
-dialog button [type="submit"] { background: var(--acento); color: #ffffff; }
-dialog button [type="button"] { background: transparent; color: var(--acento); }
+dialog button[type="submit"] { background: var(--acento); color: #ffffff; }
+dialog button[type="button"] { background: transparent; color: var(--acento); }
 
 #detalle-borrar{ border-color:var(--peligro);color: var(--peligro); }
 

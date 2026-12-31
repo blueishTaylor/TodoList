@@ -18,7 +18,8 @@ export function renderTodos(project, acciones) {
     const pendientes = project.tareas.filter((t)=> !t.completada).length;
     const resumen = document.createElement("p");
     resumen.classList.add("resumen");
-    resumen.textContent = `${pendientes} pendientes de ${project.tareas.length}`;
+    const palabra = pendientes === 1 ? "pendiente" : "pendientes";
+    resumen.textContent = `${pendientes} ${palabra} de ${project.tareas.length}`;
     container.append(resumen);
 
   project.tareas.forEach((tarea) => {
