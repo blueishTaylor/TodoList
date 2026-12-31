@@ -7,5 +7,5 @@ import { configurarDetalle } from "./dom/detalle.js";
 
 initStore();
 configurarFormularios(selectProject);
-configurarDetalle(renderApp);
+configurarDetalle(renderApp);   
 renderApp();

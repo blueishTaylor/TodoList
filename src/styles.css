@@ -1,110 +1,205 @@
+:root {
+    --fondo: #f4f6f8;
+    --superficie: #ffffff;
+    --texto: #1f2933;
+    --texto-suave: #52606d;
+    --acento: #2f6fed;
+    --acento-oscuro: #1f4fb5;
+    --borde: #d0d7de;
+    --prioridad-baja: #2f9e44;
+    --prioridad-media: #f08c00;
+    --prioridad-alta: #e03131;
+    --peligro: #c92a2a;
+    --aviso: #b45309;
+    --radio: 8px;
+}
+
+* {box-sizing: border-box; }
+
+body{ 
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+button { font: inherit; cursor: pointer;}
+
+:focus-visible {
+    outline: 3px solid var(--acento-oscuro);
+    outline-offset: 2px;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: var(--superficie);
+    color: var(--texto);
+    border-bottom: 1px solid var(--borde);
+}
+
+header h1 { margin: 0 auto 0 0; font-size: 1.35rem;}
+
+
+#dialogo-abrir-proyecto, 
+#dialogo-abrir-tarea{
+    padding: 8px 14px;
+    border: none;
+    border-radius: var(--radio);
+    background: var(--acento);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+#dialogo-abrir-proyecto:hover, 
+#dialogo-abrir-tarea:hover {
+background: var(--acento-oscuro);
+}
+
+
 #layout {
     display: flex;
-
+    gap: 24px;
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 0 16px;
 }
 
 #projects-nav{
-width: 200px;
+width: 220px;
+flex-shrink: 0;
 display: flex;
 flex-direction: column;
+gap: 6px;
 }
 
-#contenedor-tareas{
-    flex:1;
+
+#projects-nav button {
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    text-align: left;
 }
+
+#projects-nav button:hover {background: var(--fondo); }
+
+#projects-nav button.selected{
+    background:var(--acento);
+    color: #ffffff;
+    border-color: var(--acento); 
+}
+
+#contenedor-tareas{ flex:1; min-width: 0; }
 
 .tarea {
-    border-left:6px solid blue;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: var(--superficie);
+    border-left:6px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); 
 }
 
-.tarea p {
-    margin: 0;
-}
-.tarea.completada .tarea-titulo{
-    text-decoration: line-through;
-}
+.tarea.prioridad-baja{ border-left-color: var(--prioridad-baja); }
+.tarea.prioridad-media{ border-left-color: var(--prioridad-media); }
+.tarea.prioridad-alta{ border-left-color: var(--prioridad-alta); }
 
 .tarea-titulo {
+    flex: 1;
     background: none;
     border: none;
     font: inherit;
     text-align: left;
-    cursor: pointer;
-    flex: 1;
-}
-.tarea.prioridad-baja{
-    border-left-color: green;
+    overflow-wrap: anywhere;
 }
 
-.tarea.prioridad-media{
-    border-left-color: yellow;
-}
-
-.tarea.prioridad-alta{
-    border-left-color: red;
-}
-
-.tarea.completada{
-    text-decoration: line-through;
-    opacity: 0.8;
-}
-
-#projects-nav button.selected{
-    background:lightyellow;
-}
-
-#dialogo-proyectos, 
-#dialogo-tareas, 
-#dialogo-detalle {
-    border-radius: 8px;
-    padding: 16px;
-}
-
-#dialogo-proyectos::backdrop,
-#dialogo-tareas::backdrop, 
-#dialogo-detalle::backdrop {
-background-color: rgba(0, 0, 0, 0.5);
-}
-
-#formulario-proyecto,
-#formulario-tareas, 
-#formulario-detalle {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-input[type="text"],
-input[type=date],
-select,
-textarea {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-#dialogo-abrir-proyecto, 
-#dialogo-abrir-tarea{
-    background-color: azure;
-}
-
-#detalle-borrar{
-    color: red;
-}
-
-.tarea.vencida .tarea-fecha {
-    color: red;
-    font-weight: bold;
-}
-
-.tarea.vence-hoy .tarea-fecha {
-    color: orange;
-    font-weight: bold;
-}
+.tarea.completada{ opacity: 0.6; }
+.tarea.completada .tarea-titulo{ text-decoration: line-through; }
 
 .tarea .tarea-fecha {
     margin: 0;
-    padding: 0;
     font-size: smaller;
+    color: var(--texto-suave);
+    white-space: nowrap;
+}
+
+.tarea.vencida .tarea-fecha { color: var(--peligro); font-weight: bold; }
+.tarea.vence-hoy .tarea-fecha { color: var(--aviso); font-weight: bold; }
+
+.vacio, .resumen { color: var(--texto-suave); }
+
+dialog {
+    width: min(90vw, 480px);
+    padding: 20px;
+    border: none;
+    border-radius: 12px;
+    background: var(--superficie);
+    color: var(--texto);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+
+dialog h2 { margin-top: 0; }
+
+dialog form { display: flex; flex-direction: column; gap: 12px; }
+
+dialog label { display: block; font-weight: 600; }
+
+dialog input[type="text"],
+dialog input[type=date],
+dialog select,
+dialog textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px 10px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font: inherit;
+}
+
+dialog textarea { resize: vertical; min-height: 70px; }
+
+dialog fieldset { border:1px solid var(--borde); border-radius: 6px; }
+
+dialog fieldset label {
+    display: inline-block;
+    margin-right: 12px;
+    font-weight: normal;
+}
+
+dialog button {
+    padding: 8px 14px;
+    border: 1px solid var(--acento);
+    border-radius: var(--radio);
+    font-weight: 600;
+}
+
+dialog button [type="submit"] { background: var(--acento); color: #ffffff; }
+dialog button [type="button"] { background: transparent; color: var(--acento); }
+
+#detalle-borrar{ border-color:var(--peligro);color: var(--peligro); }
+
+@media (max-width:700px) {
+    #layout { flex-direction: column; }
+    
+    #projects-nav {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    #projects-nav h2 { display: none; }
+    #projects-nav button { flex-shrink: 0; white-space: nowrap; }
+
+    .tarea { flex-wrap: wrap; }
 }

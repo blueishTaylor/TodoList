@@ -2,8 +2,9 @@ import { getProjects, getProject, toggleTodo } from "../logic/store.js";
 import { abrirDetalle } from "./detalle.js";
 import { renderProjects } from "./projects-view.js";
 import { renderTodos } from "./todos-view.js";
+import { guardarSeleccion, cargarSeleccion } from "../storage.js";
 
-let selectedProjectId = null;
+let selectedProjectId = cargarSeleccion();
 
 export function selectProject(id){
     selectedProjectId = id;
@@ -29,6 +30,7 @@ export function renderApp(){
 
 
     selectedProjectId = selected.id;
+    guardarSeleccion(selectedProjectId);
 
     renderProjects(projects, selectedProjectId, selectProject);
     renderTodos(selected, { 

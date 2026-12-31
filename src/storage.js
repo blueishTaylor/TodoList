@@ -41,3 +41,21 @@ function reconstruirProyecto(datos){
         tareas,
     });
 }
+
+const CLAVE_SELECCION = "lista-de-tareas:seleccion"; 
+
+export function guardarSeleccion(id){
+    try{
+        localStorage.setItem(CLAVE_SELECCION, id)
+    } catch (error) {
+        console.error("No se pudo guardar la seleccion:", error);
+    }
+}
+
+export function cargarSeleccion(){
+    try {
+        return localStorage.getItem(CLAVE_SELECCION)
+    } catch(error) {
+        return null;
+    }
+}

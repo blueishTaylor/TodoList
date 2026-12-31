@@ -10,10 +10,16 @@ export function renderTodos(project, acciones) {
 
   if (project.tareas.length === 0) {
     const empty = document.createElement("p");
-    empty.textContent = "Sin tareas aún";
+    empty.classList.add("vacio");
+    empty.textContent = "Este proyecto aún no tiene tareas. Usa «+ Nueva tarea» para agregar la primera.";
     container.append(empty);
     return;
   }
+    const pendientes = project.tareas.filter((t)=> !t.completada).length;
+    const resumen = document.createElement("p");
+    resumen.classList.add("resumen");
+    resumen.textContent = `${pendientes} pendientes de ${project.tareas.length}`;
+    container.append(resumen);
 
   project.tareas.forEach((tarea) => {
     const item = document.createElement("div");
